@@ -287,6 +287,22 @@ Name, email, and phone number are required. Email addresses must be valid and un
 
 `/most-tickets` returns all attendees tied for the highest total of confirmed tickets; cancelled bookings are not counted. The result supports pagination.
 
+## Required queries
+
+The following query operations are available through the REST API:
+
+| Requirement | Request | Behavior |
+|---|---|---|
+| List upcoming events | `GET /api/events?status=upcoming` | Filters on event status. It does not additionally exclude events with past dates. |
+| Find events with available tickets | `GET /api/events/available?page=1&limit=10` | Returns events where `available_tickets > 0`. |
+| Find bookings for an event | `GET /api/events/{id}/bookings?page=1&limit=10` | Returns the event's bookings, with attendee and event details. |
+| Find bookings for an attendee | `GET /api/attendee-bookings/{attendee_id}` | Returns the attendee's bookings, with event details. |
+| Calculate tickets booked per event | `GET /api/events/ticket-totals?page=1&limit=10` | Returns a confirmed-ticket total for each event; cancelled bookings are excluded. |
+| Find events at full capacity | `GET /api/events/full-capacity?page=1&limit=10` | Returns events where `available_tickets = 0`. |
+| Find attendees with the maximum tickets booked | `GET /api/attendees/most-tickets?page=1&limit=10` | Returns all attendees tied for the highest total of confirmed tickets; cancelled bookings are excluded. |
+
+Endpoints marked with pagination accept positive `page` and `limit` values (defaults: `1` and `10`).
+
 ### Bookings
 
 | Method | Path | Purpose |
